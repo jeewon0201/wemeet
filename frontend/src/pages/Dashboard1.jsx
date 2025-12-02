@@ -1,6 +1,5 @@
 // src/pages/Dashboard1.jsx
 import React, { useState, useEffect } from 'react';
-import Header from '../components/Header';
 import Sidebar from '../components/Sidebar';
 import Dashboard2 from './Dashboard2';
 
@@ -20,8 +19,7 @@ export default function Dashboard1({ isAnalyzing, progress }) {
 
   if (progress >= 100) {
     return (
-      <div className="w-full min-h-screen bg-white flex flex-col">
-        <Header />
+      <div className="w-full min-h-screen bg-white flex flex-col pt-[60px]">
         <Sidebar />
         <main className="pl-64 pt-20 p-8">
           <Dashboard2 />
@@ -31,8 +29,7 @@ export default function Dashboard1({ isAnalyzing, progress }) {
   }
 
   return (
-    <div className="w-full min-h-screen bg-white">
-      <Header />
+    <div className="w-full min-h-screen bg-white pt-20">
       <Sidebar />
       <main className="pl-64 pt-20 p-8 flex flex-col items-center justify-center text-center min-h-[calc(100vh-80px)]">
         {!isAnalyzing ? (
@@ -62,5 +59,3 @@ export default function Dashboard1({ isAnalyzing, progress }) {
     </div>
   );
 }
-
-

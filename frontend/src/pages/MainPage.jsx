@@ -1,12 +1,11 @@
 import React from "react";
-// Header 컴포넌트 import 경로를 소문자 'h' (header.jsx)로 수정합니다.
-import Header from "../components/Header";
+import TemplateGroupImage from "../assets/icons/templatecard.svg";
 
 // 첫 번째 섹션 (Hero)
 const HeroSection = () => {
   return (
-    <section className="h-screen w-full flex items-center justify-center pt-20"> {/* pt-20은 헤더 높이만큼 */}
-      <div className="container mx-auto flex items-center justify-between px-8">
+    <section className="h-screen w-full flex items-center justify-center pt-[60px]"> {/* pt-20은 헤더 높이만큼 */}
+      <div className="w-full max-w-screen-xl mx-auto flex items-center justify-between px-12">
         {/* 왼쪽 텍스트 */}
         <div className="flex flex-col gap-6 max-w-lg">
           <h1 className="text-4xl font-bold text-gray-800 leading-tight">
@@ -57,7 +56,7 @@ const StatsSection = () => {
 
   return (
     <section className="h-screen w-full flex items-center justify-center bg-gray-50 py-20">
-      <div className="container mx-auto flex flex-col items-center gap-12 px-8">
+      <div className="w-full max-w-screen-xl mx-auto flex flex-col items-center gap-12 px-8">
         {/* 섹션 타이틀 */}
         <div className="text-center">
           <p className="text-lg text-gray-500">통계지표부터 지원자 비교까지</p>
@@ -137,7 +136,7 @@ const StatsSection = () => {
 const TemplatesSection = () => {
   return (
     <section className="h-screen w-full flex items-center justify-center bg-white py-20">
-      <div className="container mx-auto flex items-center justify-between px-8">
+      <div className="w-full max-w-screen-xl mx-auto flex items-center justify-between px-8">
         
         {/* 왼쪽 텍스트 */}
         <div className="flex flex-col gap-4 max-w-md">
@@ -145,30 +144,16 @@ const TemplatesSection = () => {
           <h2 className="text-4xl font-bold text-gray-800">이력서 템플릿 제공</h2>
         </div>
 
-        {/* 오른쪽 템플릿 카드 */}
-        <div className="relative w-full max-w-lg h-[420px] flex justify-center items-center">
-          
-          {/* Template A (뒤) */}
-          <div className="absolute z-0 w-80 bg-white rounded-xl shadow-2xl p-6 transform -translate-x-20 translate-y-6">
-            <div className="w-full h-80 bg-gray-200 rounded-lg"></div>
-            <div className="flex justify-between items-center mt-4"></div>
-            <p className="text-lg font-medium text-gray-800">Template A</p>
-          </div>
-
-          {/* Template B (앞) */}
-          <div className="absolute z-10 w-80 bg-white rounded-xl shadow-2xl p-6 transform translate-x-10 -translate-y-4">
-            <div className="w-full h-80 bg-gray-200 rounded-lg"></div>
-            <div className="flex justify-between items-center mt-4">
-              <p className="text-lg font-medium text-gray-800">Template B</p>
-              <div 
-                className="px-4 py-2 bg-white text-[#1AC0A4] border border-[#1AC0A4] rounded-md text-sm font-medium"
-              >
-                다운로드
-              </div>
-            </div>
-          </div>
-
+        {/* 오른쪽 템플릿 이미지 (복잡한 div 제거 -> 이미지 태그로 교체) */}
+        <div className="w-full max-w-lg flex justify-center items-center">
+          <img 
+            src={TemplateGroupImage} 
+            alt="이력서 템플릿 예시" 
+            className="w-full h-auto object-contain drop-shadow-xl" 
+          />
         </div>
+
+        
       </div>
     </section>
   );
@@ -177,9 +162,7 @@ const TemplatesSection = () => {
 // 메인 페이지
 export default function MainPage() {
   return (
-    <div className="w-full bg-white">
-      {/* 헤더를 고정합니다. */}
-      <Header />
+    <div className="w-full bg-white pt-20">
 
       {/* 스크롤 가능한 메인 컨텐츠 */}
       <main>
